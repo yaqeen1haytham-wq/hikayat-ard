@@ -40,10 +40,11 @@ const places = {
    فيديوهات الوجهات السياحية
 ========================= */
 
+
 const placeVideos = {
     petra: {
-        type: "canva",
-src: "https://www.canva.com/design/DAHc4HG8zhg/6nVYKiqNxru7LSdLFArtAg/watch"
+        type: "local",
+        src: "videos/petra.mp4"
     },
 
     rum: {
@@ -62,8 +63,8 @@ src: "https://www.canva.com/design/DAHc4HG8zhg/6nVYKiqNxru7LSdLFArtAg/watch"
     },
 
     deadsea: {
-        type: "canva",
-       src: "https://www.canva.com/design/DAHc5NgH-Eg/ipb5r8XaA5f6legz2N_GAw/watch"
+        type: "local",
+        src: "videos/deadsea.mp4"
     },
 
     ummqais: {
@@ -71,7 +72,6 @@ src: "https://www.canva.com/design/DAHc4HG8zhg/6nVYKiqNxru7LSdLFArtAg/watch"
         id: "l1AvSQNZrK4"
     }
 };
-
 let activeInfoPlace = null;
 
 
@@ -125,7 +125,6 @@ function togglePlaceVideo() {
 
     if (!videoFrame || !videoButton || !activeInfoPlace) return;
 
-    // إذا كان الفيديو ظاهرًا، نخفيه عند الضغط مرة ثانية
     if (!videoFrame.hidden) {
         stopPlaceIntroVideo();
         return;
@@ -138,20 +137,24 @@ function togglePlaceVideo() {
     videoFrame.innerHTML = "";
     videoFrame.hidden = false;
 
-    // فيديوهات Canva للبتراء والبحر الميت
-    if (video.type === "canva") {
-        const iframe = document.createElement("iframe");
+    // تشغيل الفيديوهات المحلية MP4
+    if (video.type === "local") {
+        const player = document.createElement("video");
 
-        iframe.src = video.src;
-        iframe.title = "الفيديو التعريفي للوجهة";
-        iframe.allow = "fullscreen";
-        iframe.allowFullscreen = true;
-        iframe.loading = "lazy";
+        player.src = video.src;
+        player.controls = true;
+        player.autoplay = true;
+        player.playsInline = true;
+        player.preload = "metadata";
 
-        videoFrame.appendChild(iframe);
+        videoFrame.appendChild(player);
+
+        player.play().catch(error => {
+            console.log("تعذر تشغيل الفيديو:", error);
+        });
     }
 
-    // فيديوهات يوتيوب لباقي الوجهات
+    // تشغيل فيديوهات يوتيوب
     else if (video.type === "youtube") {
         const iframe = document.createElement("iframe");
 
@@ -161,12 +164,10 @@ function togglePlaceVideo() {
             "?autoplay=1&rel=0";
 
         iframe.title = "الفيديو التعريفي للوجهة";
-
         iframe.allow =
             "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
         iframe.allowFullscreen = true;
-
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
         videoFrame.appendChild(iframe);
@@ -174,7 +175,6 @@ function togglePlaceVideo() {
 
     videoButton.textContent = "إخفاء الفيديو ▲";
 }
-
 
 /* =========================
    إيقاف الفيديو وإخفاؤه
