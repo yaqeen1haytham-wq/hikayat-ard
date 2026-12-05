@@ -1,3 +1,4 @@
+
 /* =========================
    معلومات الوجهات السياحية
 ========================= */
@@ -41,8 +42,8 @@ const places = {
 
 const placeVideos = {
     petra: {
-        type: "local",
-        src: "videos/petra.mp4"
+        type: "canva",
+        src: "https://www.canva.com/design/DAHc4HG8zhg/6nVYKiqNxru7LSdLFArtAg/watch?embed"
     },
 
     rum: {
@@ -61,8 +62,8 @@ const placeVideos = {
     },
 
     deadsea: {
-        type: "local",
-        src: "videos/deadsea.mp4"
+        type: "canva",
+        src: "https://www.canva.com/design/DAHc5NgH-Eg/ipb5r8XaA5f6legz2N_GAw/watch?embed"
     },
 
     ummqais: {
@@ -108,7 +109,7 @@ function showInfo(place) {
 
     // إظهار النافذة
     infoBox.style.display = "block";
-infoBox.setAttribute("aria-hidden", "false");
+    infoBox.setAttribute("aria-hidden", "false");
 
     document.body.style.overflow = "hidden";
 }
@@ -137,27 +138,20 @@ function togglePlaceVideo() {
     videoFrame.innerHTML = "";
     videoFrame.hidden = false;
 
-    // فيديوهات البتراء والبحر الميت من ملفات الجهاز
-    if (video.type === "local") {
-        const videoElement = document.createElement("video");
+    // فيديوهات Canva للبتراء والبحر الميت
+    if (video.type === "canva") {
+        const iframe = document.createElement("iframe");
 
-        videoElement.controls = true;
-        videoElement.autoplay = true;
-        videoElement.playsInline = true;
-        videoElement.preload = "metadata";
+        iframe.src = video.src;
+        iframe.title = "الفيديو التعريفي للوجهة";
+        iframe.allow = "fullscreen";
+        iframe.allowFullscreen = true;
+        iframe.loading = "lazy";
 
-        videoElement.src = video.src;
-
-        videoElement.setAttribute("aria-label", "الفيديو التعريفي للوجهة");
-
-        videoFrame.appendChild(videoElement);
-
-        videoElement.play().catch(function() {
-            // يمكن للزائر تشغيل الفيديو يدويًا إذا منع المتصفح التشغيل التلقائي
-        });
+        videoFrame.appendChild(iframe);
     }
 
-    // فيديوهات الوجهات الأخرى من يوتيوب داخل النافذة نفسها
+    // فيديوهات يوتيوب لباقي الوجهات
     else if (video.type === "youtube") {
         const iframe = document.createElement("iframe");
 
@@ -223,7 +217,7 @@ function closeInfo() {
 
     if (infoBox) {
         infoBox.style.display = "none";
-infoBox.setAttribute("aria-hidden", "true");
+        infoBox.setAttribute("aria-hidden", "true");
     }
 
     document.body.style.overflow = "";
