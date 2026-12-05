@@ -1,0 +1,1810 @@
+/* =========================
+   الإعدادات العامة
+========================= */
+
+:root {
+    --dark-green: #123C32;
+    --main-green: #1D5144;
+    --medium-green: #36745F;
+    --light-green: #E8F1EA;
+    --very-light-green: #F3F8F3;
+    --gold: #D6AD68;
+    --dark-text: #243A30;
+    --text: #526B5E;
+    --white: #FFFFFF;
+    --border: #D5E5D9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--light-green);
+    color: var(--dark-text);
+    direction: rtl;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================
+   رأس الموقع
+========================= */
+
+header {
+    background-color: var(--main-green);
+    color: white;
+    padding: 5px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 175px;
+    height: 94px;
+    object-fit: contain;
+    display: block;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =========================
+   الصفحة الرئيسية
+========================= */
+
+.hero {
+    background:
+        linear-gradient(#123C32B8, #123C32B8),
+        url("https://images.unsplash.com/photo-1548786811-dd6e453ccca7?w=1600");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    text-align: center;
+    padding: 160px 20px;
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 750px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--dark-green);
+    padding: 13px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: white;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   الوجهات السياحية
+========================= */
+
+#places {
+    text-align: center;
+    padding: 70px 25px;
+    background: linear-gradient(180deg, #E8F1EA, #F3F8F3);
+}
+
+#places h2 {
+    color: var(--dark-green);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+#places > p {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.places-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+.card {
+    width: 100%;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px #123C3215;
+    transition: 0.3s ease;
+    padding-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #123C3225;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    color: var(--main-green);
+    font-size: 23px;
+    margin: 20px 15px 12px;
+}
+
+.card p {
+    color: #52645A;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 10px 18px;
+}
+
+.card button {
+    background-color: var(--main-green);
+    color: white;
+    border: none;
+    padding: 11px 23px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background-color: var(--gold);
+    color: var(--dark-green);
+}
+
+/* =========================
+   نافذة تفاصيل الوجهة في اكتشف كنوز الأردن
+========================= */
+
+.info-box {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(88%, 720px);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 32px 34px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 0 0 100vmax #00000085, 0 15px 50px #00000035;
+    text-align: center;
+    direction: rtl;
+    line-height: 2;
+    z-index: 10020;
+    animation: appear 0.3s ease;
+}
+
+.info-box h2 {
+    color: var(--main-green);
+    font-size: clamp(23px, 3vw, 29px);
+    margin: 4px 0 14px;
+}
+
+.info-box p {
+    color: #52645A;
+    font-size: 17px;
+    line-height: 2;
+    margin: 0 0 22px;
+}
+
+.place-info-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+}
+
+.info-close-button,
+.place-video-toggle {
+    display: inline-block;
+    position: static;
+    min-width: 190px;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    background: #1D5144;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.place-video-toggle:hover {
+    background: #163e34;
+    transform: translateY(-2px);
+}
+.info-close-button {
+    background: #e8eee9;
+    color: var(--dark-green);
+}
+
+.place-video-toggle {
+    background: var(--main-green);
+    color: #fff;
+    font-weight: 700;
+}
+
+.info-close-button:hover,
+.place-video-toggle:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+.place-video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 22px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #07110e;
+}
+
+.place-video-frame[hidden] {
+    display: none;
+}
+
+.place-video-frame iframe,
+.place-video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+    background: #000;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* =========================
+   تجربة الاستكشاف
+========================= */
+
+.explore-section {
+    padding: 85px 25px;
+    background: linear-gradient(145deg, #DDEBE0, #EEF5EF);
+    text-align: center;
+}
+
+.explore-heading {
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.explore-heading > span {
+    display: inline-block;
+    color: #A77A3D;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.explore-heading h2 {
+    color: var(--dark-green);
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.explore-heading p {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* =========================
+   اختيار الوجهة
+========================= */
+
+.destination-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+}
+
+.destination-button {
+    border: 1px solid var(--medium-green);
+    border-radius: 30px;
+    padding: 12px 23px;
+    background-color: white;
+    color: var(--main-green);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.destination-button:hover {
+    background-color: var(--light-green);
+    transform: translateY(-2px);
+}
+
+.destination-button.active {
+    background-color: var(--main-green);
+    color: white;
+    border-color: var(--main-green);
+    box-shadow: 0 4px 12px #1D514430;
+}
+
+/* =========================
+   صندوق الجولة
+========================= */
+
+.tour-container {
+    position: relative;
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 10px 35px #123C3218;
+    overflow: hidden;
+}
+
+/* مسار المحطات */
+
+.tour-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+.route-stop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 65px;
+    color: #829188;
+    transition: 0.3s;
+}
+
+.route-stop span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--light-green);
+    color: #62756A;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.route-stop p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.route-stop.active {
+    color: var(--main-green);
+}
+
+.route-stop.active span {
+    background-color: var(--main-green);
+    color: white;
+    box-shadow: 0 0 0 5px #1D514420;
+}
+
+.route-stop.completed span {
+    background-color: var(--gold);
+    color: var(--dark-green);
+}
+
+.route-line {
+    height: 3px;
+    flex: 1;
+    max-width: 110px;
+    margin-top: -25px;
+    background-color: #D5E5D9;
+}
+
+/* صورة المحطة */
+
+.tour-scene {
+    position: relative;
+    height: 430px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: var(--dark-green);
+}
+
+.tour-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.35s ease;
+}
+
+.tour-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 35px;
+    text-align: right;
+    color: white;
+    background: linear-gradient(
+        to top,
+        #123C32E8,
+        #123C3200 70%
+    );
+    pointer-events: none;
+}
+
+.tour-image-overlay span {
+    color: #F0D39E;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.tour-image-overlay h3 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.tour-image-overlay p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* الأسئلة */
+
+.tour-challenge {
+    max-width: 750px;
+    margin: 30px auto 5px;
+    text-align: right;
+}
+
+.tour-challenge-heading span {
+    display: inline-block;
+    color: #A77A3D;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.tour-challenge-heading h3 {
+    color: var(--main-green);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.challenge-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.challenge-option {
+    min-height: 58px;
+    padding: 12px;
+    border: 1px solid #D5E5D9;
+    border-radius: 12px;
+    background-color: var(--very-light-green);
+    color: var(--dark-text);
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.challenge-option:hover:not(:disabled) {
+    border-color: var(--main-green);
+    background-color: #E5F0E7;
+    transform: translateY(-2px);
+}
+
+.challenge-option.correct {
+    background-color: #E1EFE4;
+    border-color: #43865A;
+    color: #245B35;
+    font-weight: bold;
+}
+
+.challenge-option.wrong {
+    background-color: #F8E7E2;
+    border-color: #C66B58;
+    color: #923E30;
+}
+
+.challenge-option:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+/* رسائل التشجيع */
+
+.challenge-feedback {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background-color: #EEF5EF;
+    color: #66776C;
+    font-size: 14px;
+    line-height: 1.8;
+    transition: 0.3s;
+}
+
+.challenge-feedback.success {
+    background-color: #E1EFE4;
+    color: #287344;
+    border-right: 4px solid #43865A;
+    font-weight: bold;
+}
+
+.challenge-feedback.error {
+    background-color: #F8E7E2;
+    color: #A44C3C;
+    border-right: 4px solid #C66B58;
+}
+
+/* شريط التقدم */
+
+.tour-progress {
+    margin-top: 20px;
+}
+
+.tour-progress-track {
+    height: 8px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #E3ECE5;
+}
+
+.tour-progress-track span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background-color: var(--main-green);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.tour-progress small {
+    display: block;
+    margin-top: 10px;
+    color: #708076;
+    font-size: 13px;
+}
+
+/* أزرار التنقل */
+
+.tour-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.tour-controls button,
+.tour-complete button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#tourPrevious {
+    background-color: #E8F1EA;
+    color: var(--main-green);
+}
+
+#tourNext,
+.tour-complete button {
+    background-color: var(--main-green);
+    color: white;
+}
+
+.tour-controls button:hover:not(:disabled),
+.tour-complete button:hover {
+    background-color: var(--gold);
+    color: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.tour-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* شاشة الإنجاز */
+
+.tour-complete {
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background-color: white;
+    text-align: center;
+}
+
+.tour-complete.show {
+    display: flex;
+}
+
+.complete-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background-color: #EDF4ED;
+    color: #A77A3D;
+    font-size: 38px;
+}
+
+.tour-complete > span {
+    color: #A77A3D;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tour-complete h3 {
+    color: var(--main-green);
+    font-size: 28px;
+    margin: 13px 0;
+}
+
+.tour-complete p {
+    max-width: 450px;
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 23px;
+}
+
+.tour-note {
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 22px;
+    line-height: 1.8;
+}
+
+/* =========================
+   لماذا تزور الأردن؟
+========================= */
+
+#why-jordan {
+    text-align: center;
+    padding: 90px 25px;
+    background: linear-gradient(180deg, #F3F8F3, #E8F1EA);
+}
+
+.why-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.why-heading > span {
+    display: inline-block;
+    color: #A77A3D;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+#why-jordan h2 {
+    color: var(--dark-green);
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+#why-jordan .why-heading p {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* ترتيب البطاقات */
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+    align-items: stretch;
+}
+
+/* البطاقة */
+
+.feature-card {
+    background-color: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 7px 22px #123C3216;
+    border: 1px solid var(--border);
+    transition: 0.35s ease;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 32px #123C3225;
+}
+
+/* صورة البطاقة */
+
+.feature-image {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+    background-color: #DDEBE0;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.feature-card:hover .feature-image img {
+    transform: scale(1.06);
+}
+
+/* الشارة فوق الصورة */
+
+.feature-tag {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background-color: #1D5144E8;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px #00000025;
+}
+
+/* نص البطاقة */
+
+.feature-content {
+    padding: 25px 23px 27px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+}
+
+.feature-card h3 {
+    color: var(--dark-green);
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: #52645A;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* رابط اكتشاف المزيد */
+
+.feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 10px 17px;
+    border-radius: 30px;
+    background-color: var(--main-green);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.feature-link span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.feature-link:hover {
+    background-color: var(--gold);
+    color: var(--dark-green);
+}
+
+.feature-link:hover span {
+    transform: translateX(-4px);
+}
+
+/* بطاقة الأمن والأمان */
+
+.safety-card .feature-image {
+    background: linear-gradient(145deg, #DDEBE0, #AFCBBC);
+}
+
+.safety-card .feature-tag {
+    background-color: var(--main-green);
+}
+
+.image-credit {
+    display: block;
+    margin-top: 12px;
+    color: #718277;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================
+   نوافذ التجارب التفاعلية
+========================= */
+
+.experience-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 35, 29, 0.82);
+    padding: 25px 15px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.experience-modal.active {
+    display: flex;
+}
+
+.experience-content {
+    background: #F3F8F3;
+    color: var(--dark-text);
+    width: min(850px, 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    animation: experienceAppear 0.3s ease;
+}
+
+@keyframes experienceAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.experience-close {
+    position: absolute;
+    left: 18px;
+    top: 15px;
+
+    border: none;
+    background: var(--main-green);
+    color: white;
+    padding: 9px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: Arial;
+    transition: 0.2s;
+}
+
+.experience-close:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+.experience-content h2 {
+    color: var(--dark-green);
+    margin: 10px 0;
+}
+
+.experience-content > p {
+    line-height: 1.9;
+    color: var(--text);
+}
+
+.experience-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 15px 0;
+}
+
+.experience-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.experience-options button {
+    background: var(--main-green);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: Arial;
+    transition: 0.2s;
+}
+
+.experience-options button:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.experience-result {
+    background: white;
+    border-right: 5px solid var(--gold);
+    padding: 17px;
+    border-radius: 12px;
+    line-height: 1.9;
+    min-height: 65px;
+    color: var(--text);
+}
+
+.heritage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.heritage-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+    line-height: 1.8;
+}
+
+.heritage-item h3 {
+    color: var(--main-green);
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.heritage-item p {
+    color: var(--text);
+}
+
+/* =========================
+   خريطة الأردن
+========================= */
+
+#map-section {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(145deg, #E8F1EA, #F3F8F3);
+}
+
+#map-section h2 {
+    color: var(--dark-green);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+#map-section > p {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.map-card {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #123C3218;
+    border: 1px solid var(--border);
+}
+
+.map-art {
+    position: relative;
+    width: 100%;
+    height: 570px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #F1F7F1, #DCEADF);
+}
+
+.jordan-map-image {
+    position: absolute;
+    width: 48%;
+    height: 94%;
+    top: 3%;
+    left: 26%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+/* علامات الوجهات */
+
+.map-pin {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: white;
+    color: var(--dark-green);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #00000020;
+    transition: 0.25s;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.map-pin i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    background: #C58D43;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.map-pin:hover {
+    background: var(--main-green);
+    color: white;
+    transform: scale(1.08);
+}
+
+/* مواقع تقريبية للوجهات داخل الخريطة */
+
+.map-pin.umm {
+    top: 24%;
+    left: 35%;
+}
+
+.map-pin.ajloun {
+    top: 30%;
+    left: 38%;
+}
+
+.map-pin.jerash {
+    top: 35%;
+    left: 39%;
+}
+
+.map-pin.dead {
+    top: 53%;
+    left: 30%;
+}
+
+.map-pin.petra {
+    top: 69%;
+    left: 41%;
+}
+
+.map-pin.rum {
+    top: 82%;
+    left: 37%;
+}
+
+.map-caption {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    color: var(--main-green);
+    text-align: right;
+    z-index: 2;
+}
+
+.map-caption strong {
+    font-size: 25px;
+}
+
+.map-caption small {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.map-hint {
+    padding: 17px;
+    color: var(--main-green);
+    font-size: 15px;
+    background: white;
+}
+
+/* =========================
+   عن الأردن
+========================= */
+
+#about {
+    padding: 75px 7%;
+    background: linear-gradient(180deg, #F3F8F3, #E4EFE6);
+    text-align: center;
+}
+
+.about-heading {
+    max-width: 780px;
+    margin: 0 auto 40px;
+}
+
+.about-heading > span {
+    display: inline-block;
+    color: #A77A3D;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.about-heading h2 {
+    color: var(--dark-green);
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 15px;
+}
+
+.about-heading p {
+    color: var(--text);
+    line-height: 2;
+    font-size: 17px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.about-text {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border-right: 5px solid var(--gold);
+    box-shadow: 0 8px 25px #123C3210;
+    text-align: right;
+}
+
+.about-text h3 {
+    color: var(--main-green);
+    margin-bottom: 18px;
+    font-size: 23px;
+}
+
+.about-text p {
+    color: var(--text);
+    line-height: 2;
+    margin-bottom: 13px;
+    font-size: 16px;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* صور عن الأردن */
+
+.about-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 170px 170px;
+    gap: 12px;
+}
+
+.about-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px #123C3215;
+    transition: 0.3s ease;
+}
+
+.about-gallery img:hover {
+    transform: scale(1.025);
+}
+
+.about-gallery img:first-child {
+    grid-row: span 2;
+}
+
+/* العبارة الختامية في قسم عن الأردن */
+
+.about-highlight {
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--main-green);
+    color: white;
+    box-shadow: 0 8px 22px #123C3218;
+}
+
+.about-highlight strong {
+    display: block;
+    color: #F2D49D;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.about-highlight p {
+    margin: 0;
+    line-height: 1.8;
+    color: white;
+}
+
+/* =========================
+   نهاية الموقع
+========================= */
+
+footer {
+    background-color: var(--dark-green);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+    border-top: 3px solid var(--gold);
+}
+
+/* =========================
+   الشاشات المتوسطة
+========================= */
+
+@media (max-width: 1050px) {
+
+    .features-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .places-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .tour-container {
+        padding: 22px;
+    }
+
+    .tour-scene {
+        height: 360px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-gallery {
+        grid-template-rows: 190px 190px;
+    }
+
+}
+
+/* =========================
+   الهواتف
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 8px 15px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .brand img {
+        width: 135px;
+        height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        background-color: var(--main-green);
+        padding: 12px 0 5px;
+        gap: 0;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        display: block;
+        padding: 12px 10px;
+        margin: 0;
+        border-top: 1px solid #FFFFFF20;
+    }
+
+    nav a:hover {
+        background-color: var(--medium-green);
+    }
+
+    /* الصفحة الرئيسية */
+
+    .hero {
+        padding: 80px 15px;
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    /* الوجهات */
+
+    .places-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .info-box {
+        width: 92%;
+        max-height: 88vh;
+        padding: 25px 17px;
+    }
+
+    .place-video-frame {
+        margin-top: 16px;
+        border-radius: 9px;
+    }
+
+    .info-box .place-info-actions button {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .info-box h2 {
+        font-size: 23px;
+    }
+
+    .info-box p {
+        font-size: 16px;
+    }
+
+    /* التجربة التفاعلية */
+
+    .explore-section {
+        padding: 60px 15px;
+    }
+
+    .explore-heading h2 {
+        font-size: 27px;
+    }
+
+    .explore-heading p {
+        font-size: 15px;
+    }
+
+    .destination-selector {
+        gap: 8px;
+    }
+
+    .destination-button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .tour-container {
+        padding: 15px;
+    }
+
+    .tour-route {
+        gap: 5px;
+        margin-bottom: 22px;
+    }
+
+    .route-stop {
+        min-width: 48px;
+    }
+
+    .route-stop span {
+        width: 33px;
+        height: 33px;
+        font-size: 13px;
+    }
+
+    .route-stop p {
+        font-size: 11px;
+    }
+
+    .route-line {
+        max-width: 55px;
+    }
+
+    .tour-scene {
+        height: 300px;
+    }
+
+    .tour-image-overlay {
+        padding: 20px;
+    }
+
+    .tour-image-overlay h3 {
+        font-size: 25px;
+    }
+
+    .tour-image-overlay p {
+        font-size: 13px;
+    }
+
+    .challenge-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .challenge-option {
+        min-height: 48px;
+    }
+
+    .tour-challenge-heading h3 {
+        font-size: 20px;
+    }
+
+    .tour-controls button {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .tour-complete h3 {
+        font-size: 23px;
+    }
+
+    /* لماذا تزور الأردن؟ */
+
+    #why-jordan {
+        padding: 65px 16px;
+    }
+
+    #why-jordan h2 {
+        font-size: 28px;
+    }
+
+    .why-heading {
+        margin-bottom: 30px;
+    }
+
+    .why-heading p {
+        font-size: 15px;
+    }
+
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .feature-image {
+        height: 220px;
+    }
+
+    .feature-content {
+        padding: 22px 20px 25px;
+    }
+
+    .feature-card h3 {
+        font-size: 21px;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    /* الخريطة */
+
+    #map-section {
+        padding: 45px 12px;
+    }
+
+    #map-section h2 {
+        font-size: 24px;
+    }
+
+    #map-section > p {
+        font-size: 14px;
+    }
+
+    .map-art {
+        height: 430px;
+    }
+
+    .jordan-map-image {
+        width: 65%;
+        left: 17.5%;
+    }
+
+    .map-pin {
+        font-size: 11px;
+        padding: 7px 9px;
+        gap: 5px;
+    }
+
+    .map-pin i {
+        width: 7px;
+        height: 7px;
+    }
+
+    .map-pin.umm {
+        top: 24%;
+        left: 27%;
+    }
+
+    .map-pin.ajloun {
+        top: 30%;
+        left: 32%;
+    }
+
+    .map-pin.jerash {
+        top: 35%;
+        left: 34%;
+    }
+
+    .map-pin.dead {
+        top: 53%;
+        left: 20%;
+    }
+
+    .map-pin.petra {
+        top: 69%;
+        left: 35%;
+    }
+
+    .map-pin.rum {
+        top: 82%;
+        left: 30%;
+    }
+
+    .map-caption {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .map-caption strong {
+        font-size: 20px;
+    }
+
+    .map-hint {
+        font-size: 13px;
+        padding: 14px 8px;
+    }
+
+    /* قسم عن الأردن */
+
+    #about {
+        padding: 50px 5%;
+    }
+
+    .about-text {
+        padding: 20px;
+    }
+
+    .about-text h3 {
+        font-size: 21px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    .about-gallery {
+        grid-template-rows: 120px 120px;
+        gap: 8px;
+    }
+
+    .about-highlight {
+        padding: 20px 15px;
+    }
+
+    .about-highlight strong {
+        font-size: 19px;
+    }
+
+    .about-highlight p {
+        font-size: 14px;
+    }
+
+    /* نوافذ التجارب */
+
+    .experience-content {
+        padding: 20px 15px;
+    }
+
+    .experience-image {
+        height: 210px;
+    }
+
+    .experience-close {
+        position: static;
+        margin-bottom: 12px;
+    }
+
+}
+
+/* ضبط فيديوهات الوجهات في نافذة اكتشف كنوز الأردن */
+.place-video-frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    margin-top: 22px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #07110e;
+}
+
+.place-video-frame[hidden] {
+    display: none !important;
+}
+
+.place-video-frame iframe,
+.place-video-frame video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+    background: #000;
+}
+
+@media (max-width: 600px) {
+    .info-box {
+        width: 94%;
+        max-height: 90vh;
+        padding: 22px 18px;
+    }
+
+    .place-video-frame {
+        min-height: 180px;
+    }
+}
