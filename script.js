@@ -43,7 +43,7 @@ const places = {
 const placeVideos = {
     petra: {
         type: "canva",
-        src: "https://www.canva.com/design/DAHc4HG8zhg/6nVYKiqNxru7LSdLFArtAg/watch?embed"
+src: "https://www.canva.com/design/DAHc4HG8zhg/6nVYKiqNxru7LSdLFArtAg/watch"
     },
 
     rum: {
@@ -63,7 +63,7 @@ const placeVideos = {
 
     deadsea: {
         type: "canva",
-        src: "https://www.canva.com/design/DAHc5NgH-Eg/ipb5r8XaA5f6legz2N_GAw/watch?embed"
+       src: "https://www.canva.com/design/DAHc5NgH-Eg/ipb5r8XaA5f6legz2N_GAw/watch"
     },
 
     ummqais: {
